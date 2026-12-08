@@ -15,9 +15,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "F61415213AA3C3EA9479941A"
-               BuildableName = "UnIOS.app"
-               BlueprintName = "UnIOS"
-               ReferencedContainer = "container:UnIOS.xcodeproj">
+               BuildableName = "unkos.app"
+               BlueprintName = "unkos"
+               ReferencedContainer = "container:unkos.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -31,9 +31,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "F61415213AA3C3EA9479941A"
-            BuildableName = "UnIOS.app"
-            BlueprintName = "UnIOS"
-            ReferencedContainer = "container:UnIOS.xcodeproj">
+            BuildableName = "unkos.app"
+            BlueprintName = "unkos"
+            ReferencedContainer = "container:unkos.xcodeproj">
          </BuildableReference>
       </MacroExpansion>
       <Testables>
@@ -54,9 +54,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "F61415213AA3C3EA9479941A"
-            BuildableName = "UnIOS.app"
-            BlueprintName = "UnIOS"
-            ReferencedContainer = "container:UnIOS.xcodeproj">
+            BuildableName = "unkos.app"
+            BlueprintName = "unkos"
+            ReferencedContainer = "container:unkos.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -71,9 +71,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "F61415213AA3C3EA9479941A"
-            BuildableName = "UnIOS.app"
-            BlueprintName = "UnIOS"
-            ReferencedContainer = "container:UnIOS.xcodeproj">
+            BuildableName = "unkos.app"
+            BlueprintName = "unkos"
+            ReferencedContainer = "container:unkos.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

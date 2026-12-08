@@ -19,7 +19,7 @@ static const unsigned short axes[] = {
 
 static int make_gamepad(int fd)
 {
-    struct uinput_setup setup = { .id = { .bustype = BUS_VIRTUAL }, .name = "UnIOS Gamepad" };
+    struct uinput_setup setup = { .id = { .bustype = BUS_VIRTUAL }, .name = "unkos Gamepad" };
     if (ioctl(fd, UI_SET_EVBIT, EV_KEY) < 0 || ioctl(fd, UI_SET_EVBIT, EV_ABS) < 0)
         return -1;
     for (size_t i = 0; i < COUNT(buttons); ++i) {
@@ -82,21 +82,21 @@ int main(void)
 {
     const int fd = open("/dev/uinput", O_WRONLY | O_CLOEXEC);
     if (fd < 0 || make_gamepad(fd) < 0) {
-        perror("UnIOS gamepad setup");
+        perror("unkos gamepad setup");
         return 1;
     }
     int16_t previous[1 + COUNT(axes)] = {0}, state[1 + COUNT(axes)];
     int status = 0;
     while (fread(state, 1, sizeof(state), stdin) == sizeof(state)) {
         if (send_gamepad(fd, state, previous) < 0) {
-            perror("UnIOS gamepad input");
+            perror("unkos gamepad input");
             status = 1;
             break;
         }
         memcpy(previous, state, sizeof(previous));
     }
     if (ferror(stdin)) {
-        perror("UnIOS gamepad stream");
+        perror("unkos gamepad stream");
         status = 1;
     }
     ioctl(fd, UI_DEV_DESTROY);

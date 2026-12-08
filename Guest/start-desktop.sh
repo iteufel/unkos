@@ -20,7 +20,7 @@ cat >/etc/udev/rules.d/99-unios-input.rules <<'RULES'
 SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="kwinput keyboard", ENV{ID_INPUT}="1", ENV{ID_INPUT_KEYBOARD}="1", TAG+="seat"
 SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="kwinput mouse", ENV{ID_INPUT}="1", ENV{ID_INPUT_MOUSE}="1", TAG+="seat"
 SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="kwinput tablet", ENV{ID_INPUT}="1", ENV{ID_INPUT_MOUSE}="1", TAG+="seat"
-SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="UnIOS Gamepad", ENV{ID_INPUT}="1", ENV{ID_INPUT_JOYSTICK}="1", GROUP="input", MODE="0660"
+SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="unkos Gamepad", ENV{ID_INPUT}="1", ENV{ID_INPUT_JOYSTICK}="1", GROUP="input", MODE="0660"
 RULES
 /usr/lib/systemd/systemd-udevd --daemon
 udevadm trigger --action=add --subsystem-match=input

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Unkernel for iOS — Arch Linux ARM on iPhone and iPad</title>
+  <title>unkos — Arch Linux ARM on iPhone and iPad</title>
   <meta name="description" content="Native iPhone and iPad app running Arch Linux ARM with an AArch64 JIT, WebAssembly SMP, Vulkan on WebGPU, and Liquid Glass controls inside one WKWebView.">
   <meta name="theme-color" content="#000000">
   <link rel="icon" type="image/png" href="assets/app-icon.png">
@@ -15,9 +15,9 @@
 
   <header class="site-nav" id="site-nav">
     <div class="nav-inner">
-      <a class="nav-brand" href="#top" aria-label="Unkernel for iOS Home">
+      <a class="nav-brand" href="#top" aria-label="unkos Home">
         <img src="assets/app-icon.png" alt="" width="22" height="22" class="nav-icon">
-        <span>Unkernel</span>
+        <span>unkos</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a href="#screenshots">Screenshots</a>
@@ -40,7 +40,7 @@
             <div class="hero-badge">
               <img src="assets/app-icon.png" alt="" width="76" height="76" class="app-icon-hero">
             </div>
-            <p class="eyebrow">Unkernel for iOS</p>
+            <p class="eyebrow">unkos</p>
             <h1 class="hero-title">
               Arch Linux ARM.<br>
               <span class="hero-title-gradient">Right in your pocket.</span>
@@ -118,7 +118,7 @@
           <figure class="screenshot-card">
             <a class="capture-frame" href="assets/guest-settings.webp" aria-label="Open the full-size Guest Settings screenshot">
               <img src="assets/guest-settings.webp" width="1338" height="1902" loading="lazy" decoding="async"
-                alt="Guest Settings in Unkernel for iOS with memory and virtual CPU controls">
+                alt="Guest Settings in unkos with memory and virtual CPU controls">
             </a>
             <figcaption>
               <h3>Guest Settings</h3>
@@ -381,25 +381,25 @@
     <section class="section section-dark section-build" id="build">
       <div class="container build-inner reveal">
         <p class="eyebrow">Get Started</p>
-        <h2 class="section-title">Build Unkernel for iOS.</h2>
+        <h2 class="section-title">Build unkos.</h2>
         <p class="section-lead">
-          From the UnIOS source checkout, use Xcode 27 or later, Bun, and a Docker engine that can run Linux ARM64 containers. A physical device requires a development signing profile.
+          From the unkos source checkout, use Xcode 27 or later, Bun, and a Docker engine that can run Linux ARM64 containers. A physical device requires a development signing profile.
         </p>
 
         <div class="code-card">
           <div class="code-card-bar">
             <span>Terminal</span>
-            <button type="button" class="copy-btn" id="copy-build" data-copy="./Scripts/build-arch-guest.sh && open UnIOS.xcodeproj">Copy</button>
+            <button type="button" class="copy-btn" id="copy-build" data-copy="./Scripts/build-arch-guest.sh && open unkos.xcodeproj">Copy</button>
           </div>
           <pre><code><span class="c-comment"># 1. Build the verified Arch Linux ARM EROFS guest image (optional standalone step)</span>
 ./Scripts/build-arch-guest.sh
 
-<span class="c-comment"># 2. Open the Xcode project and run the UnIOS scheme on iOS / iPadOS 27+</span>
-open UnIOS.xcodeproj</code></pre>
+<span class="c-comment"># 2. Open the Xcode project and run the unkos scheme on iOS / iPadOS 27+</span>
+open unkos.xcodeproj</code></pre>
         </div>
 
         <div class="build-links">
-          <!-- GitHub Pages inserts the UnIOS source link here. -->
+          <!-- GitHub Pages inserts the unkos source link here. -->
           <a class="btn btn-secondary" href="https://github.com/pithings/unkernel/releases/tag/v0.3.0-261202-b033dc7" target="_blank" rel="noopener noreferrer">Unkernel Release v0.3.0</a>
           <a class="btn btn-secondary" href="https://docs.unkernel.dev/sdk/graphics" target="_blank" rel="noopener noreferrer">Unkernel Graphics API</a>
         </div>
@@ -412,7 +412,7 @@ open UnIOS.xcodeproj</code></pre>
       <div class="footer-top">
         <div class="footer-brand">
           <img src="assets/app-icon.png" alt="" width="20" height="20">
-          <span>Unkernel for iOS</span>
+          <span>unkos</span>
         </div>
         <div class="footer-links">
           <a href="https://github.com/pithings/unkernel/releases/tag/v0.3.0-261202-b033dc7" target="_blank" rel="noopener noreferrer">Unkernel SDK</a>
@@ -422,7 +422,7 @@ open UnIOS.xcodeproj</code></pre>
         </div>
       </div>
       <p class="footer-note">
-        Arch Linux ARM, Steam, Vulkan, and Apple platforms belong to their respective owners. Unkernel for iOS is an independent open-source project licensed under the <a href="https://www.gnu.org/licenses/gpl-3.0.en.html" target="_blank" rel="noopener noreferrer">GNU General Public License v3.0</a>.
+        Arch Linux ARM, Steam, Vulkan, and Apple platforms belong to their respective owners. unkos is an independent open-source project licensed under the <a href="https://www.gnu.org/licenses/gpl-3.0.en.html" target="_blank" rel="noopener noreferrer">GNU General Public License v3.0</a>.
       </p>
     </div>
   </footer>

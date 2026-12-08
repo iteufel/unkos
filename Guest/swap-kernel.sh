@@ -32,7 +32,7 @@ if [[ ! -x lld/bin/lld ]]; then
             https://github.com/llvm/llvm-project.git "$stage/llvm"
         test "$(git -C "$stage/llvm" rev-parse HEAD)" = ca7933e47d3a3451d81e72ac174dcb5aa28b59d1
         git -C "$stage/llvm" sparse-checkout set lld cmake third-party libunwind/include llvm/cmake
-        git -C "$stage/llvm" -c user.name=UnIOS -c user.email=build@localhost am "$PWD"/upstream/kernel/patches/llvm/*.patch
+        git -C "$stage/llvm" -c user.name=unkos -c user.email=build@localhost am "$PWD"/upstream/kernel/patches/llvm/*.patch
         # Standalone LLD uses Debian's compiled LLVM and its imported library targets.
         sed -i '/^add_subdirectory(Common)/i find_package(ZLIB REQUIRED)\nfind_package(zstd REQUIRED)' "$stage/llvm/lld/CMakeLists.txt"
         mv "$stage/llvm" llvm

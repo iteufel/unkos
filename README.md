@@ -1,4 +1,4 @@
-# Unkos (Unkernel for iOS)
+# unkos
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 ![Platform: iOS 27+ / iPadOS 27+](https://img.shields.io/badge/Platform-iOS%2027%2B%20%7C%20iPadOS%2027%2B-0a84ff)
@@ -41,10 +41,10 @@ A native iPhone and iPad app that runs **Arch Linux ARM** in a dedicated worker 
 ```bash
 git clone https://github.com/iteufel/unkos.git
 cd unkos
-open UnIOS.xcodeproj
+open unkos.xcodeproj
 ```
 
-Select the **UnIOS** scheme in Xcode and run it on an iOS/iPadOS 27+ simulator or device.
+Select the **unkos** scheme in Xcode and run it on an iOS/iPadOS 27+ simulator or device.
 
 The Xcode build prepares the Unkernel SDK and the Arch Linux ARM guest image under `.runtime/`. To build the guest image separately:
 
@@ -86,7 +86,7 @@ The guest runs in a dedicated WebKit worker inside one `WKWebView`, drawing desk
 
 | Path | Purpose |
 | :--- | :--- |
-| `Sources/UnIOS/` | Native Swift app (`UnIOSApp.swift`), `WKWebView` asset server (`WebKitAssetServer.swift`), runtime controller (`LinuxRuntime.swift`), disk (`NativeDisk.swift`), sockets (`NativeNetwork.swift`), audio (`NativeAudio.swift`), input/controllers (`DesktopSurface.swift`, `GuestKeyboard.swift`, `ExternalControllers.swift`), and Duo tabletop deck (`TabletopDeck.swift`). |
+| `Sources/unkos/` | Native Swift app (`UnkosApp.swift`), `WKWebView` asset server (`WebKitAssetServer.swift`), runtime controller (`LinuxRuntime.swift`), disk (`NativeDisk.swift`), sockets (`NativeNetwork.swift`), audio (`NativeAudio.swift`), input/controllers (`DesktopSurface.swift`, `GuestKeyboard.swift`, `ExternalControllers.swift`), and Duo tabletop deck (`TabletopDeck.swift`). |
 | `Runtime/` | WebKit worker host (`desktop.js`), page bootstrap (`desktop.html`, `desktop-page.js`), and batched TCP/UDP bridge (`guest-network.mjs`). |
 | `Guest/` | Reproducible Arch Linux ARM EROFS builder (`arch-image.sh`, `arch.lock`, `ArchBuilder.Dockerfile`), swap-enabled kernel builder (`swap-kernel.sh`), Labwc/Waybar/GTK Start menu configs (`desktop/`), Steam bootstrap (`start-steam.sh`), and compatibility probes (`probes/`). |
 | `Scripts/` | Build helper scripts (`build-arch-guest.sh`, `prepare-runtime.sh`, `prepare-swap-kernel.sh`, `copy-runtime.sh`). |
@@ -121,9 +121,9 @@ Debug builds also accept launch arguments (both boot with guest networking disab
 
 Run the [TestFlight workflow](https://github.com/iteufel/unkos/actions/workflows/testflight.yml) from `main`. With **Sign and upload** turned off, it builds the guest, both kernels, and an unsigned iOS device build. A publish run archives and signs the app, uploads the IPA, and records the build number after Apple processes it.
 
-App Store Connect must have an iOS app for `dev.unkernel.ios` with TestFlight Test Information filled in. The Apple Developer team needs an active App Store provisioning profile for that bundle ID that uses the distribution certificate supplied to CI. The workflow expects a profile named `Unkos App Store` by default.
+App Store Connect must have an iOS app for `dev.unkernel.ios` with TestFlight Test Information filled in. The Apple Developer team needs an active App Store provisioning profile for that bundle ID that uses the distribution certificate supplied to CI. The workflow expects a profile named `unkos App Store` by default.
 
-In GitHub's `testflight` environment, set `APPLE_TEAM_ID`, `APPSTORE_ISSUER_ID`, and `APPSTORE_API_KEY_ID` as variables. Set `UNIOS_PROFILE_NAME` if the profile has a different name. Store the App Store Connect key contents as `APPSTORE_API_PRIVATE_KEY` and the base64-encoded password-protected Apple Distribution `.p12` and its password as `APPSTORE_CERTIFICATES_FILE_BASE64` and `APPSTORE_CERTIFICATES_PASSWORD`.
+In GitHub's `testflight` environment, set `APPLE_TEAM_ID`, `APPSTORE_ISSUER_ID`, and `APPSTORE_API_KEY_ID` as variables. Set `UNKOS_PROFILE_NAME` if the profile has a different name. Store the App Store Connect key contents as `APPSTORE_API_PRIVATE_KEY` and the base64-encoded password-protected Apple Distribution `.p12` and its password as `APPSTORE_CERTIFICATES_FILE_BASE64` and `APPSTORE_CERTIFICATES_PASSWORD`.
 
 ## Contributing
 
@@ -131,6 +131,6 @@ Issues and pull requests are welcome on [GitHub](https://github.com/iteufel/unko
 
 ## License
 
-Unkos (Unkernel for iOS) is free software licensed under the **GNU General Public License v3.0** — see the [LICENSE](LICENSE) file for details.
+unkos is free software licensed under the **GNU General Public License v3.0** — see the [LICENSE](LICENSE) file for details.
 
 Arch Linux ARM, Unkernel, Labwc, KDE Discover, Steam, Vulkan, FEX-Emu, and Apple platforms/trademarks belong to their respective owners.

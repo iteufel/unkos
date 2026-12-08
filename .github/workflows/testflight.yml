@@ -1,4 +1,4 @@
-name: TestFlight
+name: unkos TestFlight
 
 on:
   workflow_dispatch:
@@ -29,6 +29,9 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
       - name: Test the guest network bridge
         run: node --test Tests/guest-network.test.mjs
       - name: Build the pinned ARM64 guest image
@@ -59,7 +62,7 @@ jobs:
         run: |
           runtime=.runtime/0.3.0-261202-b033dc7
           ./Scripts/prepare-runtime.sh
-          UNIOS_KERNEL_BUILD_DIR="$RUNNER_TEMP/unkos-kernel" bash Scripts/prepare-swap-kernel.sh "$runtime"
+          UNKOS_KERNEL_BUILD_DIR="$RUNNER_TEMP/unkos-kernel" bash Scripts/prepare-swap-kernel.sh "$runtime"
           tar -cf "$RUNNER_TEMP/unkernel-runtime.tar" "$runtime"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
@@ -75,9 +78,9 @@ jobs:
     timeout-minutes: 90
     environment: testflight
     env:
-      UNIOS_USE_PREBUILT_RUNTIME: '1'
-      UNIOS_BUILD_NUMBER: ${{ github.run_number }}.${{ github.run_attempt }}
-      UNIOS_PROFILE_NAME: ${{ vars.UNIOS_PROFILE_NAME || 'Unkos App Store' }}
+      UNKOS_USE_PREBUILT_RUNTIME: '1'
+      UNKOS_BUILD_NUMBER: ${{ github.run_number }}.${{ github.run_attempt }}
+      UNKOS_PROFILE_NAME: ${{ vars.UNKOS_PROFILE_NAME || 'unkos App Store' }}
     steps:
       - name: Check TestFlight configuration
         if: inputs.publish
@@ -112,7 +115,7 @@ jobs:
       - name: Verify the unsigned device build
         if: ${{ !inputs.publish }}
         run: |
-          xcodebuild build -project UnIOS.xcodeproj -scheme UnIOS \
+          xcodebuild build -project unkos.xcodeproj -scheme unkos \
             -configuration Release -destination 'generic/platform=iOS' \
             -derivedDataPath "$RUNNER_TEMP/unkos-build" CODE_SIGNING_ALLOWED=NO
       - name: Import the Apple Distribution identity
@@ -137,8 +140,8 @@ jobs:
           APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
           PROFILES: ${{ steps.profiles.outputs.profiles }}
         run: |
-          if ! jq -e --arg name "$UNIOS_PROFILE_NAME" 'any(.[]; .name == $name)' <<< "$PROFILES" >/dev/null; then
-            echo "App Store provisioning profile '$UNIOS_PROFILE_NAME' was not found for dev.unkernel.ios." >&2
+          if ! jq -e --arg name "$UNKOS_PROFILE_NAME" 'any(.[]; .name == $name)' <<< "$PROFILES" >/dev/null; then
+            echo "App Store provisioning profile '$UNKOS_PROFILE_NAME' was not found for dev.unkernel.ios." >&2
             exit 1
           fi
           bash Scripts/archive-testflight.sh
@@ -146,7 +149,7 @@ jobs:
         if: inputs.publish
         uses: Apple-Actions/upload-testflight-build@665328adbecbc3ad929d3da710696d928b8a7ba9 # v5
         with:
-          app-path: ${{ runner.temp }}/unkos-testflight/export/UnIOS.ipa
+          app-path: ${{ runner.temp }}/unkos-testflight/export/unkos.ipa
           issuer-id: ${{ vars.APPSTORE_ISSUER_ID }}
           api-key-id: ${{ vars.APPSTORE_API_KEY_ID }}
           api-private-key: ${{ secrets.APPSTORE_API_PRIVATE_KEY }}
@@ -155,4 +158,4 @@ jobs:
         if: inputs.publish
         run: |
           printf 'TestFlight build **%s** from `%s` finished Apple processing.\n' \
-            "$UNIOS_BUILD_NUMBER" "$GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+            "$UNKOS_BUILD_NUMBER" "$GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"

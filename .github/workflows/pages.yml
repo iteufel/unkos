@@ -28,9 +28,9 @@ jobs:
         uses: actions/checkout@v4
       - name: Setup Pages
         uses: actions/configure-pages@v5
-      - name: Link to the UnIOS source repository
+      - name: Link to the unkos source repository
         env:
-          UNIOS_SOURCE_URL: ${{ github.server_url }}/${{ github.repository }}
+          UNKOS_SOURCE_URL: ${{ github.server_url }}/${{ github.repository }}
         run: |
           python3 - <<'PY'
           from html import escape
@@ -39,11 +39,11 @@ jobs:
 
           page = Path("docs/index.html")
           html = page.read_text(encoding="utf-8")
-          marker = "<!-- GitHub Pages inserts the UnIOS source link here. -->"
+          marker = "<!-- GitHub Pages inserts the unkos source link here. -->"
           if html.count(marker) != 1:
-              raise SystemExit("Expected one UnIOS source link marker")
-          url = escape(environ["UNIOS_SOURCE_URL"], quote=True)
-          link = f'<a class="btn btn-primary" href="{url}">Get the UnIOS source</a>'
+              raise SystemExit("Expected one unkos source link marker")
+          url = escape(environ["UNKOS_SOURCE_URL"], quote=True)
+          link = f'<a class="btn btn-primary" href="{url}">Get the unkos source</a>'
           page.write_text(html.replace(marker, link), encoding="utf-8")
           PY
       - name: Upload artifact

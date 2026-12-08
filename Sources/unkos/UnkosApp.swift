@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct UnIOSApp: App {
+struct UnkosApp: App {
     var body: some Scene {
         WindowGroup {
             MachineView()
@@ -181,7 +181,7 @@ struct MachineView: View {
                     .foregroundStyle(DesktopColors.accent)
                     .accessibilityHidden(true)
                 VStack(spacing: 5) {
-                    Text("Unkernel")
+                    Text("unkos")
                         .font(.largeTitle.weight(.semibold))
                         .accessibilityAddTraits(.isHeader)
                     Text("Arch Linux ARM · Labwc")

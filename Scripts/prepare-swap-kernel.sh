@@ -16,7 +16,7 @@ if bundle_is_current "$bundle32" && bundle_is_current "$bundle64"; then
     exit 0
 fi
 
-work="${UNIOS_KERNEL_BUILD_DIR:-$runtime/kernel-build}"
+work="${UNKOS_KERNEL_BUILD_DIR:-${UNIOS_KERNEL_BUILD_DIR:-$runtime/kernel-build}}"
 mkdir -p "$work"
 work="$(cd "$work" && pwd)"
 builder=$(docker build --platform linux/arm64 --quiet -f Guest/SwapKernelBuilder.Dockerfile Guest)

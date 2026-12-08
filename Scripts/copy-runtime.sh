@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$SRCROOT"
 runtime=.runtime/0.3.0-261202-b033dc7
 guest=.runtime/archlinuxarm/archlinuxarm.erofs
-if [[ "${UNIOS_USE_PREBUILT_RUNTIME:-0}" != 1 ]]; then
+if [[ "${UNKOS_USE_PREBUILT_RUNTIME:-0}" != 1 ]]; then
     Scripts/prepare-runtime.sh
     bash Scripts/prepare-swap-kernel.sh "$runtime"
     for guest_input in Guest/arch.lock Guest/ArchBuilder.Dockerfile Guest/arch-image.sh Guest/archive-packages.py Guest/kw-init Guest/input.c Guest/probes/* Guest/desktop/*; do
