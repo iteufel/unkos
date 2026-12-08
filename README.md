@@ -106,7 +106,7 @@ The guest runs in a dedicated WebKit worker inside one `WKWebView`, drawing desk
 
 ## Testing & Verification
 
-Run the guest networking regression tests with Node.js:
+Run the guest networking regression tests with Node.js 26.3.0 or later:
 
 ```bash
 node --test Tests/guest-network.test.mjs
