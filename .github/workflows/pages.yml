@@ -1,0 +1,55 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "docs/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Link to the UnIOS source repository
+        env:
+          UNIOS_SOURCE_URL: ${{ github.server_url }}/${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          from html import escape
+          from os import environ
+          from pathlib import Path
+
+          page = Path("docs/index.html")
+          html = page.read_text(encoding="utf-8")
+          marker = "<!-- GitHub Pages inserts the UnIOS source link here. -->"
+          if html.count(marker) != 1:
+              raise SystemExit("Expected one UnIOS source link marker")
+          url = escape(environ["UNIOS_SOURCE_URL"], quote=True)
+          link = f'<a class="btn btn-primary" href="{url}">Get the UnIOS source</a>'
+          page.write_text(html.replace(marker, link), encoding="utf-8")
+          PY
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "docs"
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

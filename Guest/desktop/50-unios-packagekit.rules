@@ -1,0 +1,14 @@
+polkit.addRule(function(action, subject) {
+    // The guest's desktop user already administers this VM through sudo.
+    if (subject.user !== "user") {
+        return;
+    }
+
+    switch (action.id) {
+        case "org.freedesktop.packagekit.package-install":
+        case "org.freedesktop.packagekit.package-remove":
+        case "org.freedesktop.packagekit.system-sources-refresh":
+        case "org.freedesktop.packagekit.system-update":
+            return polkit.Result.YES;
+    }
+});

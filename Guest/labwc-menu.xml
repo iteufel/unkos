@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<openbox_menu>
+  <menu id="root-menu" label="Applications">
+    <item label="Terminal">
+      <action name="Execute" command="foot" />
+    </item>
+    <item label="Files">
+      <action name="Execute" command="thunar" />
+    </item>
+    <item label="Applications">
+      <action name="Execute" command="unios-app-menu" />
+    </item>
+  </menu>
+</openbox_menu>

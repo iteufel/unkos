@@ -1,0 +1,37 @@
+border.width: 1
+window.titlebar.padding.width: 6
+window.titlebar.padding.height: 4
+window.active.title.bg: Gradient Vertical
+window.active.title.bg.color: #193456
+window.active.title.bg.colorTo: #10233e
+window.inactive.title.bg.color: #0d1a2e
+window.active.border.color: #4a83b1
+window.inactive.border.color: #2a4160
+window.active.label.text.color: #eaf5ff
+window.inactive.label.text.color: #a7bdd3
+window.button.width: 28
+window.button.height: 26
+window.button.spacing: 2
+window.button.hover.bg.color: #8bc8ff38
+window.button.hover.bg.corner-radius: 8
+window.active.button.unpressed.image.color: #eaf5ff
+window.inactive.button.unpressed.image.color: #a7bdd3
+window.active.shadow.size: 24
+window.inactive.shadow.size: 12
+
+menu.items.padding.x: 12
+menu.items.padding.y: 7
+menu.items.bg.color: #0d1a2e
+menu.items.text.color: #eaf5ff
+menu.items.active.bg.color: #203d60
+menu.items.active.text.color: #eaf5ff
+menu.border.color: #365b80
+
+osd.bg.color: #0d1a2e
+osd.border.color: #365b80
+osd.label.text.color: #eaf5ff
+osd.window-switcher.style-classic.width: 76%
+osd.window-switcher.style-classic.padding: 7
+osd.window-switcher.style-classic.item.padding.y: 5
+osd.window-switcher.style-classic.item.active.bg.color: #203d60
+osd.window-switcher.style-classic.item.active.border.color: #47e9da

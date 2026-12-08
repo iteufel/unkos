@@ -1,0 +1,46 @@
+#!/usr/bin/bash
+# PID 1 for the Arch guest. Unkernel's initramfs has already mounted the root overlay.
+set -u
+export PATH=/usr/local/sbin:/usr/bin
+export HOME=/root
+cd /root
+
+/usr/lib/kw/rc
+/usr/lib/kw/net background
+/usr/lib/kw/welcome
+
+action=
+trap 'action=poweroff' USR1
+trap 'action=reboot' USR2
+
+start_console() {
+    setsid -c /usr/bin/kwbox tty login <>/dev/hvc0 >&0 2>&0 &
+    console=$!
+}
+start_service() {
+    { /usr/lib/kw/net wait; exec /usr/bin/kwbox tty serve; } </dev/null &
+    service=$!
+}
+start_console
+start_service
+
+while [[ -z "$action" ]]; do
+    exited=
+    wait -n -p exited || true
+    [[ -z "$action" ]] || break
+    if [[ "${exited:-}" == "$console" ]]; then
+        sleep 1
+        start_console
+    elif [[ "${exited:-}" == "$service" ]]; then
+        sleep 1
+        start_service
+    fi
+done
+
+trap '' USR1 USR2
+kill -TERM -1 2>/dev/null || true
+sleep 0.2
+kill -KILL -1 2>/dev/null || true
+wait
+/usr/lib/kw/shutdown
+exec /run/kw-lower/bin/busybox "$action" -f

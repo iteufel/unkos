@@ -1,0 +1,86 @@
+#app-menu,
+#desktop-shortcuts {
+    font-family: "DejaVu Sans", sans-serif;
+    font-size: 13px;
+    color: #eaf5ff;
+}
+
+#app-menu {
+    background: linear-gradient(140deg, #142945, #0b162b);
+    border: 1px solid #365b80;
+    border-radius: 17px;
+}
+
+#app-menu entry,
+#app-menu button {
+    min-height: 34px;
+    color: #eaf5ff;
+    background: #0d1a2e;
+    border: 1px solid #365b80;
+    border-radius: 10px;
+    box-shadow: none;
+}
+
+#app-menu entry {
+    padding: 0 9px;
+}
+
+#app-menu entry image {
+    color: #a7bdd3;
+}
+
+#app-menu entry:focus,
+#app-menu button:focus {
+    border-color: #47e9da;
+}
+
+#app-menu button:hover,
+#app-menu row:hover,
+#app-menu row:selected,
+#app-menu row:focus {
+    background: #203d60;
+    color: #eaf5ff;
+}
+
+#app-menu list {
+    background: transparent;
+    color: #eaf5ff;
+}
+
+#app-menu row {
+    padding: 8px 10px;
+    border-radius: 9px;
+}
+
+#app-menu #empty-search {
+    color: #a7bdd3;
+}
+
+#desktop-shortcuts {
+    background: transparent;
+}
+
+#desktop-shortcuts button {
+    min-width: 66px;
+    padding: 5px 7px;
+    color: #eaf5ff;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    box-shadow: none;
+    text-shadow: 0 1px 2px #050e2a;
+}
+
+#desktop-shortcuts button image {
+    padding: 8px;
+    color: #87e8fa;
+    background: rgba(20, 41, 69, 0.92);
+    border: 1px solid #365b80;
+    border-radius: 13px;
+}
+
+#desktop-shortcuts button:hover image,
+#desktop-shortcuts button:active image {
+    background: #203d60;
+    border-color: #47e9da;
+}

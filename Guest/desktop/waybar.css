@@ -1,0 +1,86 @@
+* {
+    font-family: "DejaVu Sans", sans-serif;
+    font-size: 13px;
+}
+
+window#waybar {
+    color: #eaf5ff;
+    background: linear-gradient(115deg, rgba(20, 41, 69, 0.96), rgba(11, 22, 43, 0.93));
+    border: 1px solid #365b80;
+    border-radius: 16px;
+}
+
+.modules-left {
+    margin-left: 5px;
+}
+
+.modules-right {
+    margin-right: 5px;
+}
+
+#custom-start,
+#custom-files,
+#custom-terminal,
+#taskbar button {
+    margin: 4px 1px;
+    padding: 0 11px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    background: transparent;
+    box-shadow: none;
+    text-shadow: none;
+    color: #eaf5ff;
+}
+
+#custom-start {
+    padding: 0 13px;
+    background: #203d60;
+    border-color: #3a658c;
+    font-weight: bold;
+}
+
+#custom-start:hover,
+#custom-start:focus,
+#custom-files:hover,
+#custom-terminal:hover,
+#taskbar button:hover,
+#taskbar button:focus {
+    background: #274c75;
+    border-color: #487da5;
+}
+
+#taskbar {
+    margin-left: 5px;
+}
+
+#taskbar button {
+    min-width: 22px;
+    padding: 0 8px;
+}
+
+#taskbar button.active {
+    background: #203d60;
+    border-color: #3a658c;
+    box-shadow: inset 0 -2px #47e9da;
+}
+
+#clock {
+    margin: 4px 0 4px 5px;
+    padding: 0 12px;
+    border-radius: 11px;
+    background: rgba(32, 61, 96, 0.65);
+    color: #c8dff2;
+    font-family: "DejaVu Sans Mono", monospace;
+    font-weight: bold;
+}
+
+tooltip {
+    color: #eaf5ff;
+    background: #0d1a2e;
+    border: 1px solid #365b80;
+    border-radius: 9px;
+}
+
+tooltip label {
+    color: #eaf5ff;
+}

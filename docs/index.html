@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unkernel for iOS — Arch Linux ARM on iPhone and iPad</title>
+  <meta name="description" content="Native iPhone and iPad app running Arch Linux ARM with an AArch64 JIT, WebAssembly SMP, Vulkan on WebGPU, and Liquid Glass controls inside one WKWebView.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/png" href="assets/app-icon.png">
+  <link rel="apple-touch-icon" href="assets/app-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-nav" id="site-nav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="#top" aria-label="Unkernel for iOS Home">
+        <img src="assets/app-icon.png" alt="" width="22" height="22" class="nav-icon">
+        <span>Unkernel</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#screenshots">Screenshots</a>
+        <a href="#overview">Overview</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#compatibility">Steam &amp; FEX</a>
+        <a href="#specs">Tech Specs</a>
+      </nav>
+      <a class="nav-cta" href="#build">Build</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero-aura" aria-hidden="true"></div>
+      <div class="container hero-header">
+        <div class="hero-layout">
+          <div class="hero-copy reveal">
+            <div class="hero-badge">
+              <img src="assets/app-icon.png" alt="" width="76" height="76" class="app-icon-hero">
+            </div>
+            <p class="eyebrow">Unkernel for iOS</p>
+            <h1 class="hero-title">
+              Arch Linux ARM.<br>
+              <span class="hero-title-gradient">Right in your pocket.</span>
+            </h1>
+            <p class="hero-subtitle">
+              Run the Labwc Wayland desktop on iPhone and iPad with support for external monitors, keyboards, mice, and game controllers.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#build">Build from source</a>
+              <a class="btn btn-link" href="#screenshots">See screenshots <span aria-hidden="true">&rsaquo;</span></a>
+            </div>
+          </div>
+          <figure class="hero-capture">
+            <a class="capture-frame" href="assets/labwc-desktop.webp" aria-label="Open the full-size Labwc desktop screenshot">
+              <img src="assets/labwc-desktop.webp" width="1902" height="1338" fetchpriority="high"
+                alt="Full-screen Labwc desktop with the Start menu open and Terminal and Discover shortcuts">
+            </a>
+            <figcaption>Labwc desktop in the iPhone Duo simulator</figcaption>
+          </figure>
+        </div>
+
+        <div class="hero-features reveal" aria-label="Key capabilities">
+          <div class="hero-feature">
+            <div class="hero-feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2.5"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <h3>External Monitors</h3>
+            <p>Connect a display for a full desktop workspace powered by your iPhone or iPad.</p>
+          </div>
+
+          <div class="hero-feature">
+            <div class="hero-feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><line x1="6" y1="10" x2="6.01" y2="10"/><line x1="10" y1="10" x2="10.01" y2="10"/><line x1="14" y1="10" x2="14.01" y2="10"/><line x1="18" y1="10" x2="18.01" y2="10"/><line x1="7" y1="15" x2="17" y2="15"/></svg>
+            </div>
+            <h3>Mouse &amp; Keyboard</h3>
+            <p>Full pointer, scroll, touch, and native iOS or hardware keyboard support.</p>
+          </div>
+
+          <div class="hero-feature">
+            <div class="hero-feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="6"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15.5" cy="11" r="0.8" fill="currentColor"/><circle cx="17.5" cy="13" r="0.8" fill="currentColor"/></svg>
+            </div>
+            <h3>Game Controllers</h3>
+            <p>Navigate menus and play with paired Bluetooth or wired controllers.</p>
+          </div>
+
+          <div class="hero-feature">
+            <div class="hero-feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            </div>
+            <h3>Vulkan on WebGPU</h3>
+            <p>AArch64 JIT, multi-core SMP, and Vulkan 1.4 graphics on iOS &amp; iPadOS 27+.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white screenshots" id="screenshots" aria-labelledby="screenshots-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="screenshots-title">Screenshots</h2>
+          <p class="section-lead section-lead-dark">Captured in the running app on the iPhone Duo simulator.</p>
+        </div>
+        <div class="screenshot-grid">
+          <figure class="screenshot-card">
+            <a class="capture-frame" href="assets/iphone-duo-tabletop.webp" aria-label="Open the full-size tabletop mode screenshot">
+              <img src="assets/iphone-duo-tabletop.webp" width="1338" height="1902" loading="lazy" decoding="async"
+                alt="Linux terminal above the hinge, with a QWERTZ keyboard and trackpad underneath">
+            </a>
+            <figcaption>
+              <h3>Tabletop mode</h3>
+              <p>Half-open, the Duo puts the Labwc desktop above the hinge and a Linux keyboard and trackpad below.</p>
+            </figcaption>
+          </figure>
+          <figure class="screenshot-card">
+            <a class="capture-frame" href="assets/guest-settings.webp" aria-label="Open the full-size Guest Settings screenshot">
+              <img src="assets/guest-settings.webp" width="1338" height="1902" loading="lazy" decoding="async"
+                alt="Guest Settings in Unkernel for iOS with memory and virtual CPU controls">
+            </a>
+            <figcaption>
+              <h3>Guest Settings</h3>
+              <p>Adjust memory and virtual CPU counts for the next Linux boot.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- OVERVIEW BENTO GRID (LIGHT APPLE CHAPTER) -->
+    <section class="section section-light" id="overview">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow eyebrow-dark">Highlights</p>
+          <h2 class="section-title">Designed for iOS 27.<br>Built for Linux.</h2>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Card 1: AArch64 JIT & SMP -->
+          <article class="bento-card bento-span-8 reveal">
+            <div class="bento-copy">
+              <p class="card-kicker">AArch64 JIT &amp; WebAssembly SMP</p>
+              <h3 class="card-title">Multi-core performance, tuned to your device.</h3>
+              <p class="card-text">
+                Unkernel combines an AArch64 JIT with WebAssembly shared memory for multi-core SMP. Configure memory and vCPU counts for the next boot right inside Guest Settings, with automatic defaults matched to your iPhone or iPad.
+              </p>
+            </div>
+            <div class="input-chips">
+              <span class="chip">AArch64 JIT</span>
+              <span class="chip">Multi-vCPU SMP</span>
+              <span class="chip">Swap-Enabled Kernel</span>
+              <span class="chip">Guest Settings</span>
+            </div>
+          </article>
+
+          <!-- Card 2: Offline & Persistent -->
+          <article class="bento-card bento-span-4 bento-dark reveal">
+            <div class="bento-copy">
+              <p class="card-kicker">Offline Ready</p>
+              <h3 class="card-title">Boots offline. Persists cleanly.</h3>
+              <p class="card-text">
+                Start the desktop anywhere with no network required. Your Arch overlay, apps, and Steam library stay preserved on a persistent virtual disk across reboots.
+              </p>
+            </div>
+            <div class="storage-bars" aria-hidden="true">
+              <div class="storage-row">
+                <span>Base image</span>
+                <code>Read-only EROFS</code>
+              </div>
+              <div class="storage-row">
+                <span>User state</span>
+                <code>Persistent ext4</code>
+              </div>
+              <div class="storage-row">
+                <span>Network</span>
+                <code>Optional toggle</code>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: Input & Liquid Glass -->
+          <article class="bento-card bento-span-4 reveal">
+            <div class="bento-copy">
+              <p class="card-kicker">Liquid Glass &amp; Input</p>
+              <h3 class="card-title">Touch, keyboard, and game controllers.</h3>
+              <p class="card-text">
+                Tap or drag to move the pointer, open iOS text input, or navigate with a paired controller. Half-open iPhone Duo shows the desktop above the hinge and a QWERTY or QWERTZ keyboard and trackpad below.
+              </p>
+            </div>
+            <div class="input-chips">
+              <span class="chip">Liquid Glass Dock</span>
+              <span class="chip">Hinge-Aware Layout</span>
+              <span class="chip">GameController</span>
+              <span class="chip">ALSA Audio</span>
+            </div>
+          </article>
+
+          <!-- Card 4: Vulkan on WebGPU -->
+          <article class="bento-card bento-span-8 bento-gradient reveal">
+            <div class="bento-copy">
+              <p class="card-kicker">Graphics Pipeline</p>
+              <h3 class="card-title">Vulkan 1.4 over WebGPU.</h3>
+              <p class="card-text">
+                Unkernel’s built-in Vulkan host translates guest <code>kwvk</code> commands directly to WebGPU inside the same worker, delivering hardware-accelerated graphics without leaving WebKit.
+              </p>
+            </div>
+            <div class="pipeline-flow" aria-label="Vulkan graphics pipeline">
+              <div class="pipe-node">
+                <span class="pipe-tag">Guest</span>
+                <strong>unios_kwvk.json</strong>
+              </div>
+              <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
+              <div class="pipe-node">
+                <span class="pipe-tag">Worker</span>
+                <strong>kwvk-naga.wasm</strong>
+              </div>
+              <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
+              <div class="pipe-node">
+                <span class="pipe-tag">Host</span>
+                <strong>WebKit WebGPU</strong>
+              </div>
+              <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
+              <div class="pipe-node pipe-node-accent">
+                <span class="pipe-tag">Display</span>
+                <strong>Wayland SHM</strong>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 5: External Displays -->
+          <article class="bento-card bento-span-12 bento-display reveal">
+            <div class="bento-copy">
+              <p class="card-kicker">External Displays</p>
+              <h3 class="card-title">Plug in a monitor. Unlock a full desktop.</h3>
+              <p class="card-text">
+                Connect an external monitor to scale your Linux workspace onto the big screen—giving you a true desktop experience powered directly by your iPhone or iPad, complete with pointer, keyboard, and controller support.
+              </p>
+            </div>
+            <div class="input-chips">
+              <span class="chip">External Monitor Support</span>
+              <span class="chip">Desktop Mode</span>
+              <span class="chip">Dynamic Resolution</span>
+              <span class="chip">Keyboard &amp; Pointer</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARCHITECTURE (DARK OLED CHAPTER) -->
+    <section class="section section-dark" id="architecture">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">WebKit Runtime</p>
+          <h2 class="section-title">One WKWebView.<br>Native Swift at the core.</h2>
+          <p class="section-lead">
+            The guest runs in a dedicated WebKit worker. Swift handles disk I/O over private loopback HTTP and uses WebKit messages for network sockets, audio, and input. A separate debug check uses <code>WKJSHandle</code> to inspect sample shared-memory and GPU objects.
+          </p>
+        </div>
+
+        <div class="arch-stack reveal">
+          <div class="arch-layer arch-layer-guest">
+            <div class="arch-meta">
+              <span class="arch-label">Guest OS</span>
+              <h3>Arch Linux ARM</h3>
+            </div>
+            <p>Reproducible, cryptographically verified Arch Linux ARM snapshot with a Wayland desktop environment, verified via SHA-256 package indexes and Arch GPG signatures.</p>
+          </div>
+
+          <div class="arch-layer arch-layer-worker">
+            <div class="arch-meta">
+              <span class="arch-label">Dedicated Worker</span>
+              <h3>Unkernel AArch64 JIT + WebGPU Vulkan Host</h3>
+            </div>
+            <p>WebAssembly shared memory powers multi-vCPU SMP. Desktop frames draw straight to the page canvas while <code>kwvk</code> executes Vulkan shaders on WebGPU.</p>
+          </div>
+
+          <div class="arch-layer arch-layer-swift">
+            <div class="arch-meta">
+              <span class="arch-label">Native Swift Host</span>
+              <h3>Loopback HTTP &amp; WebKit Messaging</h3>
+            </div>
+            <div class="bridge-grid">
+              <div class="bridge-item">
+                <code>NativeDisk</code>
+                <span>Persistent range-backed disk I/O</span>
+              </div>
+              <div class="bridge-item">
+                <code>NativeNetwork</code>
+                <span>Toggleable guest socket bridge</span>
+              </div>
+              <div class="bridge-item">
+                <code>NativeAudio</code>
+                <span>ALSA playback &amp; mute control</span>
+              </div>
+              <div class="bridge-item">
+                <code>DesktopSurface</code>
+                <span>Pointer, iOS keyboard &amp; controller</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEAM & FEX COMPATIBILITY (LIGHT CHAPTER) -->
+    <section class="section section-white" id="compatibility">
+      <div class="container">
+        <div class="compat-layout">
+          <div class="compat-copy reveal">
+            <p class="eyebrow eyebrow-dark">Steam &amp; FEX 2612</p>
+            <h2 class="section-title">Built with Valve’s ARM64 stack in mind.</h2>
+            <p class="section-lead section-lead-dark">
+              <strong>Steam Big Picture</strong> downloads and verifies Valve’s pinned native Linux ARM64 bootstrap and uses Arch’s SDL3 Wayland driver for the first update. Steam requires a network connection to finish that update. Steam Linux Runtime support and Proton gameplay remain unverified.
+            </p>
+            <div class="compat-links">
+              <a class="text-link" href="https://partner.steamgames.com/doc/steamhardware/steamframe/compatibility" target="_blank" rel="noopener noreferrer">Valve Steam Frame docs &rsaquo;</a>
+              <a class="text-link" href="https://github.com/FEX-Emu/FEX" target="_blank" rel="noopener noreferrer">FEX upstream &rsaquo;</a>
+            </div>
+          </div>
+
+          <div class="compat-panel reveal">
+            <div class="compat-panel-head">
+              <span>Built-in compatibility checks</span>
+            </div>
+            <ul class="check-grid">
+              <li>4 KiB memory pages</li>
+              <li>Executable AArch64 memory</li>
+              <li>I-cache invalidation</li>
+              <li><code>memfd</code> seals</li>
+              <li><code>clone3</code> &amp; <code>pidfd_open</code></li>
+              <li>Unprivileged namespaces</li>
+              <li>Minimal Bubblewrap container</li>
+              <li>Static x86-64 program under FEX 2612</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECHNICAL SPECIFICATIONS -->
+    <section class="section section-light" id="specs">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow eyebrow-dark">Technical Specifications</p>
+          <h2 class="section-title">Every layer, pinned and verifiable.</h2>
+        </div>
+
+        <dl class="specs-table reveal">
+          <div class="spec-row">
+            <dt>Platform</dt>
+            <dd>iPhone and iPad running iOS 27 or iPadOS 27 or later. Hinge-aware layout on iOS 27.1+.</dd>
+          </div>
+          <div class="spec-row">
+            <dt>Guest Distribution</dt>
+            <dd>Arch Linux ARM (pinned snapshot <code>2026/12/07</code>) packed into a reproducible read-only EROFS image.</dd>
+          </div>
+          <div class="spec-row">
+            <dt>CPU &amp; Memory</dt>
+            <dd>Unkernel AArch64 JIT with WebAssembly SMP, automatic device sizing, and configurable RAM and vCPU settings.</dd>
+          </div>
+          <div class="spec-row">
+            <dt>Graphics</dt>
+            <dd>Built-in Unkernel Vulkan host (<code>kwvk</code>, Vulkan 1.4.309 headers) on WebKit WebGPU with Wayland SHM presentation.</dd>
+          </div>
+          <div class="spec-row">
+            <dt>Displays</dt>
+            <dd>Full-screen on iPhone and iPad, hinge-aware split layout on foldables, and external monitor support for a desktop experience.</dd>
+          </div>
+          <div class="spec-row">
+            <dt>Input &amp; Audio</dt>
+            <dd>Touch pointer, native iOS keyboard, GameController navigation, and ALSA audio output.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- BUILD FROM SOURCE CTA -->
+    <section class="section section-dark section-build" id="build">
+      <div class="container build-inner reveal">
+        <p class="eyebrow">Get Started</p>
+        <h2 class="section-title">Build Unkernel for iOS.</h2>
+        <p class="section-lead">
+          From the UnIOS source checkout, use Xcode 27 or later, Bun, and a Docker engine that can run Linux ARM64 containers. A physical device requires a development signing profile.
+        </p>
+
+        <div class="code-card">
+          <div class="code-card-bar">
+            <span>Terminal</span>
+            <button type="button" class="copy-btn" id="copy-build" data-copy="./Scripts/build-arch-guest.sh && open UnIOS.xcodeproj">Copy</button>
+          </div>
+          <pre><code><span class="c-comment"># 1. Build the verified Arch Linux ARM EROFS guest image (optional standalone step)</span>
+./Scripts/build-arch-guest.sh
+
+<span class="c-comment"># 2. Open the Xcode project and run the UnIOS scheme on iOS / iPadOS 27+</span>
+open UnIOS.xcodeproj</code></pre>
+        </div>
+
+        <div class="build-links">
+          <!-- GitHub Pages inserts the UnIOS source link here. -->
+          <a class="btn btn-secondary" href="https://github.com/pithings/unkernel/releases/tag/v0.3.0-261202-b033dc7" target="_blank" rel="noopener noreferrer">Unkernel Release v0.3.0</a>
+          <a class="btn btn-secondary" href="https://docs.unkernel.dev/sdk/graphics" target="_blank" rel="noopener noreferrer">Unkernel Graphics API</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="assets/app-icon.png" alt="" width="20" height="20">
+          <span>Unkernel for iOS</span>
+        </div>
+        <div class="footer-links">
+          <a href="https://github.com/pithings/unkernel/releases/tag/v0.3.0-261202-b033dc7" target="_blank" rel="noopener noreferrer">Unkernel SDK</a>
+          <a href="https://docs.unkernel.dev/sdk/graphics" target="_blank" rel="noopener noreferrer">Graphics API</a>
+          <a href="https://developer.apple.com/documentation/webkit/wkjshandle" target="_blank" rel="noopener noreferrer">WKJSHandle</a>
+          <a href="https://github.com/FEX-Emu/FEX" target="_blank" rel="noopener noreferrer">FEX-Emu</a>
+        </div>
+      </div>
+      <p class="footer-note">
+        Arch Linux ARM, Steam, Vulkan, and Apple platforms belong to their respective owners. Unkernel for iOS is an independent open-source project.
+      </p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

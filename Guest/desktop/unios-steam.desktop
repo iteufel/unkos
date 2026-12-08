@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Steam Big Picture
+Exec=foot --hold -T "Steam Big Picture" /bin/sh /etc/unios/start-steam.sh
+Icon=applications-games
+Categories=Game;

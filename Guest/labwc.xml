@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<labwc_config>
+  <core>
+    <gap>8</gap>
+    <reuseOutputMode>yes</reuseOutputMode>
+  </core>
+  <placement>
+    <policy>center</policy>
+  </placement>
+  <theme>
+    <cornerRadius>12</cornerRadius>
+    <dropShadows>yes</dropShadows>
+    <font place="ActiveWindow">
+      <name>DejaVu Sans</name>
+      <size>10</size>
+      <weight>bold</weight>
+    </font>
+    <font place="InactiveWindow">
+      <name>DejaVu Sans</name>
+      <size>10</size>
+    </font>
+  </theme>
+  <keyboard>
+    <default />
+    <keybind key="W-Return"><action name="Execute" command="foot" /></keybind>
+    <keybind key="W-d"><action name="Execute" command="unios-app-menu" /></keybind>
+    <keybind key="W-S-q"><action name="Close" /></keybind>
+    <keybind key="W-f"><action name="ToggleFullscreen" /></keybind>
+  </keyboard>
+  <mouse>
+    <default />
+  </mouse>
+</labwc_config>

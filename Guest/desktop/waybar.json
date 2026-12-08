@@ -1,0 +1,42 @@
+{
+  "position": "bottom",
+  "layer": "top",
+  "height": 48,
+  "margin": "0 14 12",
+  "spacing": 2,
+  "exclusive": true,
+  "modules-left": ["custom/start", "custom/files", "custom/terminal", "wlr/taskbar"],
+  "modules-right": ["tray", "clock"],
+  "custom/start": {
+    "format": "<span foreground='#47e9da'>◆</span>  Start",
+    "on-click": "unios-app-menu",
+    "tooltip": false
+  },
+  "custom/files": {
+    "format": "Files",
+    "on-click": "thunar",
+    "tooltip": false
+  },
+  "custom/terminal": {
+    "format": "Terminal",
+    "on-click": "foot",
+    "tooltip": false
+  },
+  "wlr/taskbar": {
+    "format": "{icon}",
+    "icon-theme": "Adwaita",
+    "icon-size": 22,
+    "tooltip-format": "{title}",
+    "on-click": "minimize-raise",
+    "on-click-middle": "close"
+  },
+  "tray": {
+    "icon-size": 16,
+    "spacing": 8
+  },
+  "clock": {
+    "format": "{:%H:%M}",
+    "format-alt": "{:%d %b}",
+    "tooltip-format": "{:%A, %d %B %Y}"
+  }
+}
