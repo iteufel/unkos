@@ -117,6 +117,14 @@ Debug builds also accept launch arguments (both boot with guest networking disab
 - `--verify-vulkan` — runs a 120-frame Wayland `vkcube` WebGPU check.
 - `--verify-webkit` — runs the `WKJSHandle` diagnostic checks.
 
+## TestFlight
+
+Run the [TestFlight workflow](https://github.com/iteufel/unkos/actions/workflows/testflight.yml) from `main`. With **Sign and upload** turned off, it builds the guest, both kernels, and an unsigned iOS device build. A publish run archives and signs the app, uploads the IPA, and records the build number after Apple processes it.
+
+App Store Connect must have an iOS app for `dev.unkernel.ios` with TestFlight Test Information filled in. The Apple Developer team needs an active App Store provisioning profile for that bundle ID that uses the distribution certificate supplied to CI. The workflow expects a profile named `Unkos App Store` by default.
+
+In GitHub's `testflight` environment, set `APPLE_TEAM_ID`, `APPSTORE_ISSUER_ID`, and `APPSTORE_API_KEY_ID` as variables. Set `UNIOS_PROFILE_NAME` if the profile has a different name. Store the App Store Connect key contents as `APPSTORE_API_PRIVATE_KEY` and the base64-encoded password-protected Apple Distribution `.p12` and its password as `APPSTORE_CERTIFICATES_FILE_BASE64` and `APPSTORE_CERTIFICATES_PASSWORD`.
+
 ## Contributing
 
 Issues and pull requests are welcome on [GitHub](https://github.com/iteufel/unkos). Please keep guest image inputs pinned and verifiable in `Guest/arch.lock`, and run `node --test Tests/guest-network.test.mjs` when touching the networking bridge.
